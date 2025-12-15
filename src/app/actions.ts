@@ -8,15 +8,6 @@ import {
   summarizeAttackInformation,
   type SummarizeAttackInformationInput,
 } from "@/ai/flows/summarize-attack-information";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-
-export const riskAssessmentSchema = z.object({
-  location: z.string().min(3, "Location is required."),
-  timeOfYear: z.string(),
-  waterTemperature: z.string().min(1, "Temperature is required."),
-  recentAttacks: z.string(),
-});
 
 export async function getRiskPrediction(input: PredictAttackRiskInput) {
   try {
